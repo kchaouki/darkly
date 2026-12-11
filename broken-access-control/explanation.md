@@ -5,7 +5,7 @@
 A user's profile page shows a **"Private note"** that is supposed to be visible
 only to its owner. But the page never checks who is looking — **any visitor, not
 even logged in, can read it** just by opening that user's profile. That is a
-classic IDOR / broken access control: the data is served based on the URL you
+classic IDOR (Insecure Direct Object Reference) / broken access control: the data is served based on the URL you
 request, not on who you are.
 
 Here is how I found it, step by step.
