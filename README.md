@@ -130,5 +130,4 @@ exploitation tools**, and the repository contains **no binaries**.
 
 This repository is coursework for 42's Darkly project. All exploitation was performed against
 the project's own sealed training appliance, on authorized test accounts. The techniques here
-are for **educational and defensive** purposes only — do not use them against systems you do
-not own or are not explicitly authorized to test.
+are for **educational and defensive** purposes only.
