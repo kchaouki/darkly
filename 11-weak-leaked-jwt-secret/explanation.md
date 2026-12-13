@@ -17,7 +17,7 @@ production, including a deploy log that spells out the JWT secret's history:
 
 > `v1.2.0 — sophie — initial platform. jwt secret was "42". wil changed it to "42network". progress.`
 
-![HTML source comment leaking the JWT secret](Resoucres/Screenshot-1.png)
+![HTML source comment leaking the JWT secret](Resources/Screenshot-1.png)
 
 So the current HS256 secret is **`42network`** — a short dictionary-ish string, and it's
 sitting in the HTML for anyone to read. The same comment block also admits the session
@@ -31,7 +31,7 @@ the structure the server expects:
 - Header: `{"alg":"HS256","typ":"JWT"}`
 - Payload: `{"sub":"8l16vboi47dmand","login":"benjamin","role":"student","exp":1797693979}`
 
-![Decoding benjamin's session JWT](Resoucres/Screenshot-2.png)
+![Decoding benjamin's session JWT](Resources/Screenshot-2.png)
 
 The claim that actually matters is **`sub`** — the user's id. The server identifies the
 caller by `sub`, looks that user up, and derives their real role from the database
@@ -48,7 +48,7 @@ profile gives me the one value I still need — her user id — to put in the fo
 - `login: sophie`, `role: god`, `email: sophie@42.tech`
 - User ID: **`enplwhu8jfo56oi`**
 
-![sophie's profile — role GOD, user id](Resoucres/Screenshot-3.png)
+![sophie's profile — role GOD, user id](Resources/Screenshot-3.png)
 
 ## 4. Forge a `god` token with the leaked secret
 
@@ -67,14 +67,14 @@ that counts; I fill `login`/`role` to match for good measure:
 
 Secret: `42network` → the encoder produces a fully valid, correctly-signed JWT.
 
-![Forging the sophie/god token signed with 42network](Resoucres/Screenshot-4.png)
+![Forging the sophie/god token signed with 42network](Resources/Screenshot-4.png)
 
 ## 5. Swap it into the session cookie
 
 Because the cookie is **not HttpOnly**, I can edit it straight from DevTools →
 Application → Cookies. I replace the value of `session` with my forged token:
 
-![Replacing the session cookie in DevTools](Resoucres/Screenshot-5.png)
+![Replacing the session cookie in DevTools](Resources/Screenshot-5.png)
 
 ## 6. Reload — I'm now Sophie (GOD)
 
@@ -83,12 +83,12 @@ claim inside — including `sub`. Since `sub` now points at sophie, the server l
 account and grants her real `god` role. After a reload I'm logged in as **Sophie Viger**,
 role **GOD**, with **STAFF AREA** and **ADMIN** now in the sidebar:
 
-![Home page now shows Sophie Viger, GOD](Resoucres/Screenshot-6.png)
+![Home page now shows Sophie Viger, GOD](Resources/Screenshot-6.png)
 
 The previously forbidden `/admin` panel opens fully — Darkly submissions, every student's
 scores and flags, campus stats, PocketBase admin link — the whole platform:
 
-![/admin panel accessible as GOD](Resoucres/Screenshot-7.png)
+![/admin panel accessible as GOD](Resources/Screenshot-7.png)
 
 ---
 

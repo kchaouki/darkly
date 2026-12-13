@@ -21,7 +21,7 @@ helpful — it points straight at `/robots.txt` and even lists candidate paths:
 > Hint: some interesting paths are listed in → `/robots.txt`
 > Also try: `/staff` · `/backup` · `/internal/config` · `/_/`
 
-![404 page leaking paths](Resoucres/Screenshot-1.png)
+![404 page leaking paths](Resources/Screenshot-1.png)
 
 ### 2. `robots.txt` lists the disallowed paths
 
@@ -39,7 +39,7 @@ Disallow: /_/
 Disallow: /static/uploads/
 ```
 
-![robots.txt disallow list](Resoucres/Screenshot-2.png)
+![robots.txt disallow list](Resources/Screenshot-2.png)
 
 `/api/grades` stands out: the web UI shows grades as a tidy list, but the raw API behind it
 is worth inspecting — APIs often return more fields than the page renders.
@@ -73,7 +73,7 @@ expected `score` / `project` fields, the "Darkly" security project row carries a
 }
 ```
 
-![/api/grades JSON exposing the internal flag field](Resoucres/Screenshot-3.png)
+![/api/grades JSON exposing the internal flag field](Resources/Screenshot-3.png)
 
 The UI filtered this field out before rendering; the API did not — so hitting the endpoint
 raw reveals it.
